@@ -6,18 +6,30 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:31:04 by mudouch           #+#    #+#             */
-/*   Updated: 2026/12/03 18:26:53 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:21:46 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
 
+static int	*get_numbers(char **result)
+{
+	int	start;
+	int	end;
+	int	count;
+
+	start = find_start(result);
+	end = find_end(result);
+	if (start > end)
+		error();
+	count = is_valid_num(result, start, end);
+	return (save_nbr(result, start, end, count));
+}
+
 int	logic_parsing(int ac, char *av[])
 {
 	t_flag	flag;
 	char	**result;
-	int		start;
-	int		end;
 	int		*nbr;
 
 	if (ac == 1)
@@ -25,16 +37,8 @@ int	logic_parsing(int ac, char *av[])
 	result = ft_split_args(av, ac, ' ');
 	init(&flag);
 	check_flags(result, &flag);
-	start = find_start(result);
-	end = find_end(result);
-	if (start > end)
-		Error();
-	int	count = is_valid_num(result, start, end);
-
-	nbr = save_nbr(result, start, end, count);
+	nbr = get_numbers(result);
+	free(nbr);
 	free_dest(result);
-
-	printf("Algorithm:%i\n", flag.algo);
-	printf("bench:%i\n", flag.bench);
 	return (0);
 }

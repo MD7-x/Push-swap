@@ -6,12 +6,13 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/03 18:25:08 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:56:07 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "header/parsing.h"
-int main(int ac, char *av[])
+
+int	main(int ac, char *av[])
 {
 	logic_parsing(ac, av);
 }

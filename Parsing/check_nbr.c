@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:30:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/03 18:25:20 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/04 14:49:56 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,55 +49,45 @@ static int	chek_dup_nbr(int *nbr, int i)
 	return (0);
 }
 
-int	is_valid_num(char **result, int start, int end)
+static void	check_num(char *s)
 {
-	int			i;
 	int			j;
-	int			has_digit;
-	int			sign;
 	int			digit;
-	int			count;
 	long long	value;
 	long long	limit;
 
-	i = start;
-	count = 0;
-	while (i <= end)
+	j = 0;
+	limit = INT_MAX;
+	if (s[j] == '-' || s[j] == '+')
 	{
-		sign = 1;
-		value = 0;
-		has_digit = 0;
-		j = 0;
-		if (result[i][j] == '\0')
-			Error();
-		if (result[i][j] == '-' || result[i][j] == '+')
-		{
-			if (result[i][j] == '-')
-				sign = -1;
-			j++;
-		}
-		//not me.
-		if (sign == 1)
-			limit = INT_MAX;
-		else
-			limit = -(long long) INT_MIN;
-		while (result[i][j] != '\0')
-		{
-			if (result[i][j] < '0' || result[i][j] > '9')
-				Error();
-			digit = result[i][j] - '0';
-			if (value > limit / 10
-					|| (value == limit / 10 && digit > limit % 10))
-			Error();
-			value = value * 10 + digit;
-			has_digit = 1;
-			j++;
-		}
-		if (has_digit == 0)
-			Error();
-		//not me.
+		if (s[j] == '-')
+			limit = -(long long)INT_MIN;
+		j++;
+	}
+	if (s[j] == '\0')
+		error();
+	value = 0;
+	while (s[j])
+	{
+		if (s[j] < '0' || s[j] > '9')
+			error();
+		digit = s[j++] - '0';
+		if (value > limit / 10 || (value == limit / 10 && digit > limit % 10))
+			error();
+		value = value * 10 + digit;
+	}
+}
+
+int	is_valid_num(char **result, int start, int end)
+{
+	int	count;
+
+	count = 0;
+	while (start <= end)
+	{
+		check_num(result[start]);
 		count++;
-		i++;
+		start++;
 	}
 	return (count);
 }
@@ -106,11 +96,11 @@ int	*save_nbr(char **result, int start, int end, int count)
 {
 	int	i;
 	int	nb;
+	int	*nbr;
 
 	nb = 0;
 	i = 0;
-	int	*nbr = malloc(sizeof(int) *count);
-
+	nbr = malloc(sizeof(int) * count);
 	if (!nbr)
 		return (NULL);
 	while (i < count && start <= end)

@@ -7,9 +7,11 @@ CFLAGS = -Wall -Wextra -Werror -g
 SRCS = push_swap.c \
        Parsing/check_flag.c \
        Parsing/check_nbr.c \
-       Parsing/ft_split.c \
-       Parsing/logic_parsing.c \
-       Parsing/parsing_util.c
+       Parsing/parsing_split.c \
+       Parsing/split_util.c \
+       Parsing/parsing_util.c \
+		Parsing/parsing_util2.c \
+	   Parsing/logic_parsing.c 
 
 OBJS = $(SRCS:.c=.o)
 
