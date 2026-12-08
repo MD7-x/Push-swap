@@ -49,6 +49,32 @@ static int	chek_dup_nbr(int *nbr, int i)
 	return (0);
 }
 
+int	*save_nbr(char **result, int start, int end, int count)
+{
+	int	i;
+	int	nb;
+	int	*nbr;
+
+	nb = 0;
+	i = 0;
+	nbr = malloc(sizeof(int) * count);
+	if (!nbr)
+		return (NULL);
+	while (i < count && start <= end)
+	{
+		nb = ft_atoi(result[start]);
+		nbr[i] = nb;
+		if (chek_dup_nbr(nbr, i))
+		{
+			free(nbr);
+			error();
+		}
+		i++;
+		start++;
+	}
+	return (nbr);
+}
+
 static void	check_num(char *s)
 {
 	int			j;
@@ -90,30 +116,4 @@ int	is_valid_num(char **result, int start, int end)
 		start++;
 	}
 	return (count);
-}
-
-int	*save_nbr(char **result, int start, int end, int count)
-{
-	int	i;
-	int	nb;
-	int	*nbr;
-
-	nb = 0;
-	i = 0;
-	nbr = malloc(sizeof(int) * count);
-	if (!nbr)
-		return (NULL);
-	while (i < count && start <= end)
-	{
-		nb = ft_atoi(result[start]);
-		nbr[i] = nb;
-		if (chek_dup_nbr(nbr, i))
-		{
-			free(nbr);
-			return (NULL);
-		}
-		i++;
-		start++;
-	}
-	return (nbr);
 }

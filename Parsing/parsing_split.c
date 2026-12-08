@@ -35,7 +35,6 @@ static int	ft_help_count(char **av, int j, char c)
 
 static size_t	ft_count_word(char **av, int ac, char c)
 {
-	size_t	i;
 	int		j;
 	int		count;
 	int		words;
@@ -60,11 +59,8 @@ static int	help_copy(char **dest, size_t *k, char *s)
 {
 	size_t	len;
 	size_t	l;
-	char	c;
 
-	c = " ";
-	i = 0;
-	len = ft_len_word(s, c);
+	len = ft_len_word(s);
 	dest[*k] = malloc(sizeof(char) * (len + 1));
 	if (!dest[*k])
 		return (free_s_dest(dest, k), 0);
@@ -98,7 +94,7 @@ static char	**copy(size_t n_word, char **dest, char **av)
 			{
 				if (!help_copy(dest, &k, &av[i][j]))
 					return (NULL);
-				j += ft_len_word(&avv[i][j], ' ');
+				j += ft_len_word(&av[i][j]);
 			}
 		}
 		i++;
@@ -117,6 +113,6 @@ char	**ft_split_args(char **av, int ac)
 	dest = malloc(sizeof(char *) * n_word);
 	if (!dest)
 		return (NULL);
-	res = copy(n_word, dest, av, ' ');
+	res = copy(n_word, dest, av);
 	return (res);
 }

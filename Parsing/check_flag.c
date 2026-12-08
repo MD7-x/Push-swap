@@ -24,17 +24,6 @@ static void	is_valid_flag(char **av, int i)
 		error();
 }
 
-static int	is_flag(char *str)
-{
-	if (ft_strcmp(str, "--adaptive") == 0
-		|| ft_strcmp(str, "--simple") == 0
-		|| ft_strcmp(str, "--medium") == 0
-		|| ft_strcmp(str, "--complex") == 0
-		|| ft_strcmp(str, "--bench") == 0)
-		return (1);
-	return (0);
-}
-
 static void	check_algo_flag(char *str, t_flag *flag)
 {
 	if (ft_strcmp(str, "--adaptive") == 0)

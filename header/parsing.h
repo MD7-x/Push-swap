@@ -6,7 +6,7 @@
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
 /*   Created: 2026/12/01 09:27:54 by username         #+#    #+#              */
-/*   Updated: 2026/12/04 14:56:18 by username        ###   ########.fr        */
+/*   Updated: 2026/12/08 16:12:24 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,9 +41,10 @@ void	init(t_flag *flag);
 void	free_dest(char **dest);
 int		find_end(char **result);
 int		find_start(char **result);
-size_t	ft_len_word(char *s, char c);
+size_t	ft_len_word(char *s);
 int		logic_parsing(int ac, char *av[]);
-void	free_s_dest(char **dest, size_t j);
+int		is_flag(char *str);
+void	free_s_dest(char **dest, size_t *k);
 char	**ft_split_args(char **av, int ac);
 int		check_flags(char **result, t_flag *flag);
 int		ft_strcmp(const char *s1, const char *s2);

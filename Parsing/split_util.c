@@ -24,12 +24,12 @@ size_t	ft_len_word(char *s)
 	return (i);
 }
 
-void	free_s_dest(char **dest, size_t j)
+void	free_s_dest(char **dest, size_t *k)
 {
-	while (j > 0)
+	while (*k > 0)
 	{
-		j--;
-		free(dest[j]);
+		(*k)--;
+		free(dest[*k]);
 	}
 	free(dest);
 }

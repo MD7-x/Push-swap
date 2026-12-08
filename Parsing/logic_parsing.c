@@ -34,7 +34,7 @@ int	logic_parsing(int ac, char *av[])
 
 	if (ac == 1)
 		return (0);
-	result = ft_split_args(av, ac, ' ');
+	result = ft_split_args(av, ac);
 	init(&flag);
 	check_flags(result, &flag);
 	nbr = get_numbers(result);
