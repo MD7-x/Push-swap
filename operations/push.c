@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:45:57 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/10 21:57:59 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/10 22:02:07 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ void	pa(t_stack *a, t_stack *b)
 	b->size -= 1;
 }
 
-void	pa(t_stack *a, t_stack *b)
+void	pb(t_stack *a, t_stack *b)
 {
 	if ((! a) || (! b) || (! a->array)
 		|| (! b->array) || (a->size == 0) || (b->cap <= b->size))
