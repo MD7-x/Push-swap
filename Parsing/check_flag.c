@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:30:34 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 14:34:32 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/10 13:34:27 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,7 @@ int	check_flags(char **result, t_flag *flag)
 			is_valid_flag(result, i);
 		i++;
 	}
+	if (flag->algo == -1)
+		flag->algo = 0;
 	return (i);
 }

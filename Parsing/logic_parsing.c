@@ -5,40 +5,65 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 17:31:04 by mudouch           #+#    #+#             */
-/*   Updated: 2026/12/04 14:21:46 by mudouch          ###   ########.fr       */
+/*   Created: 2026/12/03 17:31:04 by username          #+#    #+#             */
+/*   Updated: 2026/12/10 14:55:47 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parsing.h"
+#include "stack.h"
 
-static int	*get_numbers(char **result)
+static void	get_flags(t_flag *flag, char **result)
+{
+	init(flag);
+	check_flags(result, flag);
+}
+
+static int	*get_numbers(char **result, int *count)
 {
 	int	start;
 	int	end;
-	int	count;
 
 	start = find_start(result);
 	end = find_end(result);
 	if (start > end)
 		error();
-	count = is_valid_num(result, start, end);
-	return (save_nbr(result, start, end, count));
+	*count = is_valid_num(result, start, end);
+	return (save_nbr(result, start, end, *count));
 }
 
-int	logic_parsing(int ac, char *av[])
+static t_stack	*build_stack(int *nbr, int count)
 {
-	t_flag	flag;
-	char	**result;
-	int		*nbr;
+	t_stack	*stack;
 
-	if (ac == 1)
-		return (0);
+	stack = stack_create(count);
+	if (!stack)
+		return (NULL);
+	stack_init(stack, count, count);
+	stack_fill(stack, nbr, stack->size);
+	return (stack);
+}
+
+t_stack	*logic_parsing(int ac, char *av[], t_flag *flag)
+{
+	char	**result;
+	t_stack	*stack;
+	int		*nbr;
+	int		count;
+
+	count = 0;
 	result = ft_split_args(av, ac);
-	init(&flag);
-	check_flags(result, &flag);
-	nbr = get_numbers(result);
+	if (!result)
+		return (NULL);
+	get_flags(flag, result);
+	nbr = get_numbers(result, &count);
+	if (!nbr)
+	{
+		free_dest(result);
+		return (NULL);
+	}
+	stack = build_stack(nbr, count);
 	free(nbr);
 	free_dest(result);
-	return (0);
+	return (stack);
 }

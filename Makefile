@@ -1,3 +1,4 @@
+
 NAME = push_swap
 
 CC = cc
@@ -12,19 +13,27 @@ SRCS = push_swap.c \
        Parsing/parsing_util.c \
        Parsing/parsing_util2.c \
        Parsing/split_util.c \
-	   stack_create.c \
-	   stack_init.c \
-	   stack_index.c \
-	   stack_fill.c \
+       operations/push.c \
+       operations/reverse_rotate.c \
+       operations/rotate.c \
+       operations/swap.c \
+       stack/stack_create.c \
+       stack/stack_fill.c \
+       stack/stack_index.c \
+       stack/stack_init.c
 
 OBJS = $(SRCS:.c=.o)
+
+HEADERS = header/operations.h \
+          header/parsing.h \
+          header/stack.h
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
 	$(CC) $(CFLAGS) $(OBJS) -o $(NAME)
 
-%.o: %.c header/parsing.h header/stack.h
+%.o: %.c $(HEADERS)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
 clean:

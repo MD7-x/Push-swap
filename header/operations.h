@@ -1,17 +1,17 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   operations.h                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/09 16:25:50 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/09 16:26:57 by atouirta         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   operations.h                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/09 16:25:50 by username         #+#    #+#              */
+/*   Updated: 2026/12/10 12:59:23 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef INSTRUCTIONS_H
-# define INSTRUCTIONS_H
+#ifndef OPERATIONS_H
+# define OPERATIONS_H
 
 # include <stdio.h>
 
