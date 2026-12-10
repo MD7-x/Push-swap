@@ -1,0 +1,38 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/10 12:45:57 by atouirta          #+#    #+#             */
+/*   Updated: 2026/12/10 21:40:09 by atouirta         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "operations.h"
+#include "stack.h"
+
+void	pa(t_stack *a, t_stack *b)
+{
+	if ((! a) || (! b) || (! a->array)
+		|| (! b->array) || (b->size == 0) || (a->cap <= a->size))
+		return ;
+	a->head = (a->head - 1 + a->cap) % a->cap;
+	a->array[stack_index(a, 0)] = b->array[stack_index(b, 0)];
+	a->size += 1;
+	b->head = (b->head + 1) % b->cap;
+	b->size -= 1;
+}
+
+void	pb(t_stack *a, t_stack *b)
+{
+	if ((! a) || (! b) || (! a->array)
+		|| (! b->array) || (a->size == 0) || (b->cap <= b->size))
+		return ;
+	b->head = (b->head - 1 + b->cap) % b->cap;
+	b->array[stack_index(b, 0)] = a->array[stack_index(a, 0)];
+	b->size += 1;
+	a->head = (a->head + 1) % a->cap;
+	a->size -= 1;
+}

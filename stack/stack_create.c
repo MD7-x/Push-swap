@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:38:48 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/09 16:29:35 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/10 20:41:40 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,8 @@ t_stack	*stack_create(int cap)
 {
 	t_stack	*x;
 
+	if (cap <= 0)
+		return (NULL);
 	x = malloc(sizeof(t_stack));
 	if (! x)
 		return (NULL);
