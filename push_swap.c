@@ -3,40 +3,57 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/10 14:56:09 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/12 00:44:01 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "stack.h"
 #include "parsing.h"
+#include "algorithms.h"
 
 int	main(int ac, char *av[])
 {
 	t_flag	flag;
-	t_stack	*stack;
+	t_stack	*a;
+	t_stack *b;
 	int		i;
 
 	if (ac == 1)
 		return (0);
-	stack = NULL;
-	stack = logic_parsing(ac, av, &flag);
-	if (!stack)
+	a = NULL;
+	a = logic_parsing(ac, av, &flag);
+	if (!a)
 		return (1);
-	printf("Capacity: %d\n", stack->cap);
-	printf("Size: %d\n", stack->size);
-	printf("Head: %d\n", stack->head);
+	printf("Capacity: %d\n", a->cap);
+	printf("Size: %d\n", a->size);
+	printf("Head: %d\n", a->head);
 	printf("Array: ");
 	i = 0;
-	while (i < stack->cap)
+	while (i < a->cap)
 	{
-		printf("%d ", stack->array[i]);
+		printf("%d ", a->array[i]);
 		i++;
 	}
 	printf("\n");
-	free(stack->array);
-	free(stack);
+	printf("Disorder: %.2f\n", compute_disorder(a));
+	
+	b = stack_create(a->cap);
+	stack_init(b, a->cap, 0);
+	printf("B Capacity: %d\n", b->cap);
+	printf("B size: %d\n", b->size);
+	simple(a, b);
+	i = 0;
+	while (i < a->cap)
+	{
+		printf("%d ", a->array[i]);
+		i++;
+	}
+	
+	printf("\nWOW");
+	free(a->array);
+	free(a);
 	return (0);
 }
