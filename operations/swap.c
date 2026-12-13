@@ -6,14 +6,14 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/10 21:44:39 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:59:15 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	sa(t_stack *a)
+void	sa(t_stack *a, t_opscount *x)
 {
 	int	tmp;
 
@@ -22,9 +22,11 @@ void	sa(t_stack *a)
 	tmp = a->array[stack_index(a, 0)];
 	a->array[stack_index(a, 0)] = a->array[stack_index(a, 1)];
 	a->array[stack_index(a, 1)] = tmp;
+	x->sa++;
+	x->total++;
 }
 
-void	sb(t_stack *b)
+void	sb(t_stack *b, t_opscount *x)
 {
 	int	tmp;
 
@@ -33,10 +35,23 @@ void	sb(t_stack *b)
 	tmp = b->array[stack_index(b, 0)];
 	b->array[stack_index(b, 0)] = b->array[stack_index(b, 1)];
 	b->array[stack_index(b, 1)] = tmp;
+	x->sb++;
+	x->total++;
 }
 
-void	ss(t_stack *a, t_stack *b)
+void	ss(t_stack *a, t_stack *b, t_opscount *x)
 {
-	sa(a);
-	sb(b);
+	int	tmp1;
+	int	tmp2;
+
+	if ((!a) || (!a->array) || (!b) || (!b->array) || (a->size < 2))
+		return ;
+	tmp1 = a->array[stack_index(a, 0)];
+	a->array[stack_index(a, 0)] = a->array[stack_index(a, 1)];
+	a->array[stack_index(a, 1)] = tmp1;
+	tmp2 = b->array[stack_index(b, 0)];
+	b->array[stack_index(b, 0)] = b->array[stack_index(b, 1)];
+	b->array[stack_index(b, 1)] = tmp2;
+	x->ss++;
+	x->total++;
 }

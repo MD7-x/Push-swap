@@ -6,14 +6,14 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:45:57 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/12 18:49:25 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:21:59 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	pa(t_stack *a, t_stack *b)
+void	pa(t_stack *a, t_stack *b, t_opscount *x)
 {
 	if ((! a) || (! b) || (! a->array)
 		|| (! b->array) || (b->size == 0) || (a->cap <= a->size))
@@ -23,9 +23,11 @@ void	pa(t_stack *a, t_stack *b)
 	a->size += 1;
 	b->head = (b->head + 1) % b->cap;
 	b->size -= 1;
+	x->pa++;
+	x->total++;
 }
 
-void	pb(t_stack *a, t_stack *b)
+void	pb(t_stack *a, t_stack *b, t_opscount *x)
 {
 	if ((! a) || (! b) || (! a->array)
 		|| (! b->array) || (a->size == 0) || (b->cap <= b->size))
@@ -35,4 +37,6 @@ void	pb(t_stack *a, t_stack *b)
 	b->size += 1;
 	a->head = (a->head + 1) % a->cap;
 	a->size -= 1;
+	x->pb++;
+	x->total++;
 }

@@ -6,35 +6,52 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/12 18:46:48 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:58:43 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	ra(t_stack *a)
+void	ra(t_stack *a, t_opscount *x)
 {
-	int tmp;
+	int	tmp;
+
 	if ((!a) || (!a->array) || (a->size < 2))
 		return ;
 	tmp = a->array[stack_index(a, 0)];
 	a->head = (a->head + 1 + a->cap) % a->cap;
 	a->array[stack_index(a, a->size - 1)] = tmp;
+	x->ra++;
+	x->total++;
 }
 
-void	rb(t_stack *b)
+void	rb(t_stack *b, t_opscount *x)
 {
 	int	tmp;
+
 	if ((!b) || (!b->array) || (b->size < 2))
 		return ;
 	tmp = b->array[stack_index(b, 0)];
 	b->head = (b->head + 1 + b->cap) % b->cap;
 	b->array[stack_index(b, b->size - 1)] = tmp;
+	x->rb++;
+	x->total++;
 }
 
-void	rr(t_stack *a, t_stack *b)
+void	rr(t_stack *a, t_stack *b, t_opscount *x)
 {
-	ra(a);
-	rb(b);
+	int	tmp1;
+	int	tmp2;
+
+	if ((!a) || (!a->array) || (!b) || (!b->array) || (a->size < 2))
+		return ;
+	tmp1 = a->array[stack_index(a, 0)];
+	a->head = (a->head + 1 + a->cap) % a->cap;
+	a->array[stack_index(a, a->size - 1)] = tmp1;
+	tmp2 = b->array[stack_index(b, 0)];
+	b->head = (b->head + 1 + b->cap) % b->cap;
+	b->array[stack_index(b, b->size - 1)] = tmp2;
+	x->rr++;
+	x->total++;
 }
