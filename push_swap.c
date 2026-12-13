@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/12 00:44:01 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:55:52 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,10 @@ int	main(int ac, char *av[])
 	i = 0;
 	while (i < a->cap)
 	{
-		printf("%d ", a->array[i]);
+		printf("%d ", a->array[stack_index(a, i)]);
 		i++;
 	}
 	
-	printf("\nWOW");
 	free(a->array);
 	free(a);
 	return (0);

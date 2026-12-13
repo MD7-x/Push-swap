@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/12 00:31:17 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/12 18:46:48 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	ra(t_stack *a)
 		return ;
 	tmp = a->array[stack_index(a, 0)];
 	a->head = (a->head + 1 + a->cap) % a->cap;
-	a->array[stack_index(a, a->size)] = tmp;
+	a->array[stack_index(a, a->size - 1)] = tmp;
 }
 
 void	rb(t_stack *b)
@@ -30,7 +30,7 @@ void	rb(t_stack *b)
 		return ;
 	tmp = b->array[stack_index(b, 0)];
 	b->head = (b->head + 1 + b->cap) % b->cap;
-	b->array[stack_index(b, b->size)] = tmp;
+	b->array[stack_index(b, b->size - 1)] = tmp;
 }
 
 void	rr(t_stack *a, t_stack *b)
