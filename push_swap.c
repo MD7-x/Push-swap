@@ -44,8 +44,6 @@ int	main(int ac, char *av[])
 	printf("Disorder: %.2f\n", compute_disorder(a));
 	b = stack_create(a->cap);
 	stack_init(b, a->cap, 0);
-	printf("B Capacity: %d\n", b->cap);
-	printf("B size: %d\n", b->size);
 	simple(a, b, &stats);
 	i = 0;
 	printf("new array: ");
