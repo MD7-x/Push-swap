@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:03:38 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/13 19:04:41 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:18:13 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,41 +14,41 @@
 #include "algorithms.h"
 #include "stack.h"
 
-static void	min_count(t_stack *a, int *min, int *min_index)
+static void	min_count(t_stack *a, t_min *min)
 {
 	int	j;
 
 	j = 1;
 	while (j < a->size)
 	{
-		if (a->array[stack_index(a, j)] < *min)
+		if (a->array[stack_index(a, j)] < min->min)
 		{
-			*min = a->array[stack_index(a, j)];
-			*min_index = j;
+			min->min = a->array[stack_index(a, j)];
+			min->min_index = j;
 		}
 		j++;
 	}
 }
 
-static void	logic_builder(t_stack *a, t_stack *b, int min, int min_index, t_opscount *x)
+static void	logic_builder(t_stack *a, t_stack *b, t_min min, t_opscount *x)
 {
-	if (min_index <= (a->size / 2))
+	if (min.min_index <= (a->size / 2))
 	{
-		if (min_index == 1 && a->size > 1)
+		if (min.min_index == 1 && a->size > 1)
 		{
 			sa(a, x);
 			pb(a, b, x);
 		}
 		else
 		{
-			while (min != a->array[stack_index(a, 0)])
+			while (min.min != a->array[stack_index(a, 0)])
 				ra(a, x);
 			pb(a, b, x);
 		}
 	}
 	else
 	{
-		while (min != a->array[stack_index(a, 0)])
+		while (min.min != a->array[stack_index(a, 0)])
 			rra(a, x);
 		pb(a, b, x);
 	}
@@ -56,18 +56,17 @@ static void	logic_builder(t_stack *a, t_stack *b, int min, int min_index, t_opsc
 
 void	simple(t_stack *a, t_stack *b, t_opscount *x)
 {
-	int	i;
-	int	min;
-	int	min_index;
+	int		i;
+	t_min	min;
 
 	if (compute_disorder(a) == 0)
 		return ;
 	while (a->size > 1)
 	{
-		min_index = 0;
-		min = a->array[stack_index(a, 0)];
-		min_count(a, &min, &min_index);
-		logic_builder(a, b, min, min_index, x);
+		min.min_index = 0;
+		min.min = a->array[stack_index(a, 0)];
+		min_count(a, &min);
+		logic_builder(a, b, min, x);
 	}
 	i = b->size;
 	while (i > 0)

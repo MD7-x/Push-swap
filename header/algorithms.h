@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:46:11 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/13 19:10:48 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:13:28 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,14 @@
 # include "operations.h"
 # include <stdio.h>
 
+typedef struct s_min
+{
+	int	min;
+	int	min_index;
+}	t_min;
+
 double	compute_disorder(t_stack *a);
 void	simple(t_stack *a, t_stack *b, t_opscount *x);
+void	medium(t_stack *a, t_stack *b, t_opscount *x);
 
 #endif

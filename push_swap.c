@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 20:09:52 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/14 14:19:33 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ int	main(int ac, char *av[])
 	t_flag		flag;
 	t_stack		*a;
 	t_stack		*b;
-	t_opscount	stats = {0};
+	t_opscount	stats;
 	int			i;
 
 	if (ac == 1)
