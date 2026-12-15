@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 15:32:15 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/09 16:10:00 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:11:44 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 # define STACK_H
 
 # include <stdlib.h>
+# include <unistd.h>
 
 typedef struct s_stack
 {

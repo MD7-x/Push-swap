@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   reverse_rotate.c                                   :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/10 18:09:27 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/13 19:00:01 by atouirta         ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   reverse_rotate.c                                  :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/10 18:09:27 by username         #+#    #+#              */
+/*   Updated: 2026/12/15 17:04:53 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	rra(t_stack *a, t_opscount *x)
 	a->array[stack_index(a, 0)] = tmp;
 	x->rra++;
 	x->total++;
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack *b, t_opscount *x)
@@ -37,6 +38,7 @@ void	rrb(t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 0)] = tmp;
 	x->rrb++;
 	x->total++;
+	write(1, "rrb\n", 4);
 }
 
 void	rrr(t_stack *a, t_stack *b, t_opscount *x)
@@ -54,4 +56,5 @@ void	rrr(t_stack *a, t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 0)] = tmp2;
 	x->rrr++;
 	x->total++;
+	write(1, "rrr\n", 4);
 }

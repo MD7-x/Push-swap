@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/13 18:58:43 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/15 17:05:48 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	ra(t_stack *a, t_opscount *x)
 	a->array[stack_index(a, a->size - 1)] = tmp;
 	x->ra++;
 	x->total++;
+	write(1, "ra\n", 3);
 }
 
 void	rb(t_stack *b, t_opscount *x)
@@ -37,6 +38,7 @@ void	rb(t_stack *b, t_opscount *x)
 	b->array[stack_index(b, b->size - 1)] = tmp;
 	x->rb++;
 	x->total++;
+	write(1, "rb\n", 3);
 }
 
 void	rr(t_stack *a, t_stack *b, t_opscount *x)
@@ -54,4 +56,5 @@ void	rr(t_stack *a, t_stack *b, t_opscount *x)
 	b->array[stack_index(b, b->size - 1)] = tmp2;
 	x->rr++;
 	x->total++;
+	write(1, "rr\n", 3);
 }

@@ -22,7 +22,9 @@ SRCS = push_swap.c \
        stack/stack_index.c \
        stack/stack_init.c \
 	   algorithms/disorder.c \
-	   algorithms/simple.c 
+	   algorithms/simple.c  \
+	   algorithms/complex.c \
+	   algorithms/adaptive.c \
 
 OBJS = $(SRCS:.c=.o)
 
