@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/13 18:59:15 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:20:02 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ void	sa(t_stack *a, t_opscount *x)
 	a->array[stack_index(a, 1)] = tmp;
 	x->sa++;
 	x->total++;
+	write(1, "sa",2);
 }
 
 void	sb(t_stack *b, t_opscount *x)
@@ -37,6 +38,7 @@ void	sb(t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 1)] = tmp;
 	x->sb++;
 	x->total++;
+	write(1, "sb",2);
 }
 
 void	ss(t_stack *a, t_stack *b, t_opscount *x)
@@ -54,4 +56,5 @@ void	ss(t_stack *a, t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 1)] = tmp2;
 	x->ss++;
 	x->total++;
+	write(1, "ss",2);
 }

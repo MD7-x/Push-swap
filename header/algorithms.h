@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:46:11 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/14 14:13:28 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:33:06 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,5 +26,5 @@ typedef struct s_min
 double	compute_disorder(t_stack *a);
 void	simple(t_stack *a, t_stack *b, t_opscount *x);
 void	medium(t_stack *a, t_stack *b, t_opscount *x);
-
+void	three_numbers(t_stack *a, t_opscount *j);
 #endif

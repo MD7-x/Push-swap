@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 16:25:50 by username          #+#    #+#             */
-/*   Updated: 2026/12/13 19:02:00 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:18:05 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define OPERATIONS_H
 
 # include "stack.h"
+# include "unistd.h"
 
 typedef struct s_opscount
 {

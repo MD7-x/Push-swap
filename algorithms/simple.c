@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:03:38 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/14 18:05:48 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/14 18:31:13 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,7 +54,7 @@ static void	logic_builder(t_stack *a, t_stack *b, t_min min, t_opscount *x)
 	}
 }
 
-void	numbers_3(t_stack *a, t_opscount *j)
+void	three_numbers(t_stack *a, t_opscount *j)
 {
 	int	x;
 	int	y;
@@ -89,7 +89,7 @@ void	simple(t_stack *a, t_stack *b, t_opscount *x)
 	if (compute_disorder(a) == 0)
 		return ;
 	if (a->size == 3)
-		numbers_3(a, x);
+		three_numbers(a, x);
 	else
 	{
 		while (a->size > 1)

@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:45:57 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/13 18:21:59 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/15 16:18:41 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ void	pa(t_stack *a, t_stack *b, t_opscount *x)
 	b->size -= 1;
 	x->pa++;
 	x->total++;
+	write(1, "pa", 2);
 }
 
 void	pb(t_stack *a, t_stack *b, t_opscount *x)
@@ -39,4 +40,5 @@ void	pb(t_stack *a, t_stack *b, t_opscount *x)
 	a->size -= 1;
 	x->pb++;
 	x->total++;
+	write(1, "pb",2);
 }
