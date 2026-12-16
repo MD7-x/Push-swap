@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 14:19:33 by atouirta         ###   ########.fr       */
+/*   Created: 2026/11/30 11:54:22 by atouirta          #+#    #+#             */
+/*   Updated: 2026/12/16 16:33:00 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,54 +17,42 @@
 
 int	main(int ac, char *av[])
 {
-	t_flag		flag;
-	t_stack		*a;
-	t_stack		*b;
-	t_opscount	stats;
-	int			i;
+	t_flag	flag;
+	t_stack	*a;
+	t_stack	*b;
+	t_opscount	stats = {0};
+	double	disorder;
 
 	if (ac == 1)
 		return (0);
-	stats = (t_opscount){0};
+	disorder = 0;
+	stats = (t_opscount)
+	{
+		0
+	};
 	a = NULL;
 	a = logic_parsing(ac, av, &flag);
 	if (!a)
 		return (1);
-	printf("Capacity: %d\n", a->cap);
-	printf("Size: %d\n", a->size);
-	printf("Head: %d\n", a->head);
-	printf("Array: ");
-	i = 0;
-	while (i < a->cap)
-	{
-		printf("%d ", a->array[i]);
-		i++;
-	}
-	printf("\n");
-	printf("Disorder: %.2f\n", compute_disorder(a));
+	disorder = compute_disorder(a);
+	if (disorder == 0)
+		return (0);
 	b = stack_create(a->cap);
-	stack_init(b, a->cap, 0);
-	simple(a, b, &stats);
-	i = 0;
-	printf("new array: ");
-	while (i < a->cap)
+	if (!b)
 	{
-		printf("%d ", a->array[stack_index(a, i)]);
-		i++;
+		free(a->array);
+		free(a);
+		return (1);
 	}
-	printf("\n");
-	printf("sa :%d\n", stats.sa);
-	printf("sb :%d\n", stats.sb);
-	printf("ss :%d\n", stats.ss);
-	printf("pa :%d\n", stats.pa);
-	printf("pb :%d\n", stats.pa);
-	printf("ra :%d\n", stats.ra);
-	printf("rb :%d\n", stats.rb);
-	printf("rr :%d\n", stats.rr);
-	printf("rra :%d\n", stats.rra);
-	printf("rrb :%d\n", stats.rrb);
-	printf("rrr :%d\n", stats.rrr);
-	printf("total :%d\n", stats.total);
+	stack_init(b, a->cap, 0);
+	if (flag.algo == 0)
+		adaptive(disorder, a, b, &stats);
+	else if (flag.algo == 1)
+		simple(a, b, &stats);
+	else if (flag.algo == 2)
+		medium(a, b, &stats);
+	else if (flag.algo == 3)
+		complex(a, b, &stats);
 	free(a->array);
 	free(a);
 	return (0);
