@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:46:11 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:32:49 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:38:22 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,6 +24,7 @@ typedef struct s_min
 }	t_min;
 
 double	compute_disorder(t_stack *a);
+void	three_numbers(t_stack *a, t_opscount *j);
 void	simple(t_stack *a, t_stack *b, t_opscount *x);
 void	complex(t_stack *a, t_stack *b, t_opscount *x);
 void	adaptive(double disorder, t_stack *a, t_stack *b, t_opscount *x);
