@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algorithms.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 15:46:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/17 16:04:02 by mudouch          ###   ########.fr       */
+/*   Created: 2026/12/11 15:46:11 by atouirta          #+#    #+#             */
+/*   Updated: 2026/12/17 20:44:44 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,6 @@ double	compute_disorder(t_stack *a);
 void	three_numbers(t_stack *a, t_opscount *j);
 void	simple(t_stack *a, t_stack *b, t_opscount *x);
 void	complex(t_stack *a, t_stack *b, t_opscount *x);
-void	adaptive(double disorder, t_stack *a,
-			t_stack	*b, t_opscount *x);
+void	adaptive(double disorder, t_stack *a, t_stack *b, t_opscount *x);
 
 #endif
