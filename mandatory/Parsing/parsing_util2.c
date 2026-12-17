@@ -1,25 +1,30 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   algorithms.h                                       :+:      :+:    :+:   */
+/*   parsing_util2.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 15:46:11 by mudouch          #+#    #+#             */
-/*   Updated: 2026/12/15 15:06:41 by mudouch          ###   ########.fr       */
+/*   Created: 2026/12/04 14:32:43 by username          #+#    #+#             */
+/*   Updated: 2026/12/17 10:12:53 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef ALGORITHMS_H
-# define ALGORITHMS_H
+#include "parsing.h"
 
-# include "stack.h"
-# include "operations.h"
-# include <stdio.h>
+void	error(void)
+{
+	write(2, "Error\n", 6);
+	exit(1);
+}
 
-double	compute_disorder(t_stack *a);
-void	simple(t_stack *a, t_stack *b, t_opscount *x);
-void	complex(t_stack *a, t_stack *b, t_opscount *x);
-void	adaptive(double disorder, t_stack *a, t_stack *b, t_opscount *x);
-
-#endif
+int	is_flag(char *str)
+{
+	if (ft_strcmp(str, "--adaptive") == 0
+		|| ft_strcmp(str, "--simple") == 0
+		|| ft_strcmp(str, "--medium") == 0
+		|| ft_strcmp(str, "--complex") == 0
+		|| ft_strcmp(str, "--bench") == 0)
+		return (1);
+	return (0);
+}

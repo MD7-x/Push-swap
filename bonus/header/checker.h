@@ -1,23 +1,25 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                       :::      ::::::::    */
-/*   adaptive.c                                        :+:      :+:    :+:    */
+/*   checker.h                                         :+:      :+:    :+:    */
 /*                                                   +:+ +:+         +:+      */
 /*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
 /*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/15 14:58:54 by mudouch         #+#    #+#              */
-/*   Updated: 2026/12/15 15:05:32 by mudouch        ###   ########.fr        */
+/*   Created: 2026/12/17 13:03:11 by username         #+#    #+#              */
+/*   Updated: 2026/12/17 15:09:09 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "algorithms.h"
+#ifndef CHECKER_H
+# define CHECKER_H
 
-void	adaptive(double disorder, t_stack *a, t_stack *b, t_opscount *x)
-{
-	if (disorder < 0.2)
-		simple(a, b, x);
-	else if (disorder < 0.5)
-		medium(a, b, x);
-	else if (disorder >= 0.5)
-		complex(a, b, x);
-}
+# include <stdlib.h>
+# include "get_next_line.h"
+# include "operations.h"
+# include "stack.h"
+# include "parsing.h"
+
+int		operation(char *line, t_stack *a, t_stack *b, t_opscount *x);
+void	free_stacks(t_stack *a, t_stack *b);
+int		is_sorted(t_stack *stack);
+#endif

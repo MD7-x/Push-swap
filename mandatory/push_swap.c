@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/30 11:54:22 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/15 17:06:45 by mudouch          ###   ########.fr       */
+/*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
+/*   Updated: 2026/12/17 17:05:35 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,21 +15,49 @@
 #include "algorithms.h"
 #include "operations.h"
 
-int	main(int ac, char *av[])
+static t_stack	*create_stack_b(t_stack *a)
 {
-	t_flag	flag;
-	t_stack	*a;
 	t_stack	*b;
-	t_opscount	stats = {0};
+
+	b = stack_create(a->cap);
+	if (!b)
+	{
+		free(a->array);
+		free(a);
+		return (NULL);
+	}
+	stack_init(b, a->cap, 0);
+	return (b);
+}
+
+static void	run_algorithm(t_flag *flag, t_stack *a, t_stack *b,
+		t_opscount *stats)
+{
 	double	disorder;
 
+	disorder = compute_disorder(a);
+	if (flag->algo == 0)
+		adaptive(disorder, a, b, stats);
+	else if (flag->algo == 1)
+		simple(a, b, stats);
+	else if (flag->algo == 3)
+		complex(a, b, stats);
+	if (flag->bench == 1)
+		bench(flag, stats, disorder);
+}
+
+int	main(int ac, char *av[])
+{
+	t_flag		flag;
+	t_stack		*a;
+	t_stack		*b;
+	t_opscount	stats;
+	double		disorder;
+
+	stats = (t_opscount){0};
 	if (ac == 1)
 		return (0);
 	disorder = 0;
-	stats = (t_opscount)
-	{
-		0
-	};
 	a = NULL;
 	a = logic_parsing(ac, av, &flag);
 	if (!a)
@@ -37,22 +65,10 @@ int	main(int ac, char *av[])
 	disorder = compute_disorder(a);
 	if (disorder == 0)
 		return (0);
-	b = stack_create(a->cap);
+	b = create_stack_b(a);
 	if (!b)
-	{
-		free(a->array);
-		free(a);
 		return (1);
-	}
-	stack_init(b, a->cap, 0);
-	if (flag.algo == 0)
-		adaptive(disorder, a, b, &stats);
-	else if (flag.algo == 1)
-		simple(a, b, &stats);
-	else if (flag.algo == 2)
-		medium(a, b, &stats);
-	else if (flag.algo == 3)
-		complex(a, b, &stats);
+	run_algorithm(&flag, a, b, &stats);
 	free(a->array);
 	free(a);
 	return (0);

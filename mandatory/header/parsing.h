@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   parsing.h                                          :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/01 09:27:54 by mudouch          #+#    #+#             */
-/*   Updated: 2026/12/10 14:51:28 by mudouch          ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   parsing.h                                         :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/01 09:27:54 by username         #+#    #+#              */
+/*   Updated: 2026/12/17 15:43:06 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@
 # include <stdlib.h>
 # include <stdio.h>
 # include "stack.h"
-
+# include "operations.h"
 # define INT_MAX 2147483647
 # define INT_MIN -2147483648
 
@@ -38,8 +38,11 @@ char	**ft_split_args(char **av, int ac);
 t_stack	*logic_parsing(int ac, char *av[], t_flag *flag);
 void	free_s_dest(char **dest, size_t *k);
 int		check_flags(char **result, t_flag *flag);
+int		*get_numbers(char **result, int *count);
 int		ft_strcmp(const char *s1, const char *s2);
+t_stack	*build_stack(int *nbr, int count);
 int		is_valid_num(char **result, int start, int end);
 int		*save_nbr(char **result, int start, int end, int count);
+void	bench(t_flag *flag, t_opscount *ops, double disorder);
 
 #endif

@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:31:04 by username          #+#    #+#             */
-/*   Updated: 2026/12/14 17:43:48 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/17 13:58:22 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@ static void	get_flags(t_flag *flag, char **result)
 	check_flags(result, flag);
 }
 
-static int	*get_numbers(char **result, int *count)
+int	*get_numbers(char **result, int *count)
 {
 	int	start;
 	int	end;
@@ -32,7 +32,7 @@ static int	*get_numbers(char **result, int *count)
 	return (save_nbr(result, start, end, *count));
 }
 
-static t_stack	*build_stack(int *nbr, int count)
+t_stack	*build_stack(int *nbr, int count)
 {
 	t_stack	*stack;
 

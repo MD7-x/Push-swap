@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                        :::      ::::::::   */
-/*   check_flag.c                                       :+:      :+:    :+:   */
-/*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
-/*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/03 17:30:34 by username          #+#    #+#             */
-/*   Updated: 2026/12/10 13:34:27 by mudouch          ###   ########.fr       */
+/*                                                       :::      ::::::::    */
+/*   check_flag.c                                      :+:      :+:    :+:    */
+/*                                                   +:+ +:+         +:+      */
+/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
+/*                                               +#+#+#+#+#+   +#+            */
+/*   Created: 2026/12/03 17:30:34 by username         #+#    #+#              */
+/*   Updated: 2026/12/17 15:42:57 by username        ###   ########.fr        */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,8 @@ static void	check_algo_flag(char *str, t_flag *flag)
 		check_def_algo(flag, 3);
 		flag->algo = 3;
 	}
+	else if (ft_strcmp(str, "--bench") == 0)
+		flag->bench = 1;
 }
 
 int	check_flags(char **result, t_flag *flag)
@@ -57,8 +59,6 @@ int	check_flags(char **result, t_flag *flag)
 	{
 		if (is_flag(result[i]))
 			check_algo_flag(result[i], flag);
-		else if (ft_strcmp(result[i], "--bench") == 0)
-			flag->bench = 1;
 		else
 			is_valid_flag(result, i);
 		i++;
