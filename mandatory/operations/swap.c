@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:31:59 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/20 17:56:13 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "operations.h"
 #include "stack.h"

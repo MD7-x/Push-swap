@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:38:28 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:32:50 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/20 18:00:14 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,16 @@ static void	fill_stack(t_stack *a, t_stack *b, t_max max, t_opscount *x)
 	}
 }
 
+static void	logic_builder(t_stack *a, t_stack *b, t_opscount *x, int end)
+{
+	while (a->size > 0 && b->size != end)
+	{
+		while (!(a->array[a->head] < end))
+			ra(a, x, 1);
+		pb(a, b, x, 1);
+	}
+}
+
 void	medium(t_stack *a, t_stack *b, t_opscount *x)
 {
 	int		chunks;
@@ -78,12 +88,7 @@ void	medium(t_stack *a, t_stack *b, t_opscount *x)
 	while (a->size > 0)
 	{
 		end += chunks;
-		while (a->size > 0 && b->size != end)
-		{
-			while (!(a->array[a->head] < end))
-				ra(a, x, 1);
-			pb(a, b, x, 1);
-		}
+		logic_builder(a, b, x, end);
 	}
 	while (b->size > 0)
 	{

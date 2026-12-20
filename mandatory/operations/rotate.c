@@ -3,13 +3,12 @@
 /*                                                        :::      ::::::::   */
 /*   rotate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:34:54 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/20 17:56:05 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 
 #include "operations.h"
 #include "stack.h"
