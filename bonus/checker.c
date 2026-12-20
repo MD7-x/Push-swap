@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   checker.c                                         :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/17 12:59:09 by username         #+#    #+#              */
-/*   Updated: 2026/12/17 15:47:40 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   checker.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/17 12:59:09 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 11:19:44 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,7 @@ int	read_operations(t_stack *a, t_stack *b, t_opscount *stats)
 		if (!operation(line, a, b, stats))
 		{
 			free(line);
+			clear_input();
 			return (0);
 		}
 		free(line);

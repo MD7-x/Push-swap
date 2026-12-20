@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   simple.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 16:03:38 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:08:29 by atouirta         ###   ########.fr       */
+/*   Created: 2026/12/11 16:03:38 by username          #+#    #+#             */
+/*   Updated: 2026/12/20 17:29:12 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,21 +36,21 @@ static void	logic_builder(t_stack *a, t_stack *b, t_min min, t_opscount *x)
 	{
 		if (min.min_index == 1 && a->size > 1)
 		{
-			sa(a, x);
-			pb(a, b, x);
+			sa(a, x, 1);
+			pb(a, b, x, 1);
 		}
 		else
 		{
 			while (min.min != a->array[stack_index(a, 0)])
-				ra(a, x);
-			pb(a, b, x);
+				ra(a, x, 1);
+			pb(a, b, x, 1);
 		}
 	}
 	else
 	{
 		while (min.min != a->array[stack_index(a, 0)])
-			rra(a, x);
-		pb(a, b, x);
+			rra(a, x, 1);
+		pb(a, b, x, 1);
 	}
 }
 
@@ -65,19 +65,19 @@ void	three_numbers(t_stack *a, t_opscount *j)
 	z = a->array[stack_index(a, 2)];
 	if (x < y && y > z && x < z)
 	{
-		rra(a, j);
-		sa(a, j);
+		rra(a, j, 1);
+		sa(a, j, 1);
 	}
 	else if (x > y && y < z && x < z)
-		sa(a, j);
+		sa(a, j, 1);
 	else if (x < y && y > z && x > z)
-		rra(a, j);
+		rra(a, j, 1);
 	else if (x > y && y < z && x > z)
-		ra(a, j);
+		ra(a, j, 1);
 	else if (x > y && y > z && x > z)
 	{
-		sa(a, j);
-		rra(a, j);
+		sa(a, j, 1);
+		rra(a, j, 1);
 	}
 }
 
@@ -100,7 +100,7 @@ void	simple(t_stack *a, t_stack *b, t_opscount *x)
 		i = b->size;
 		while (i > 0)
 		{
-			pa(a, b, x);
+			pa(a, b, x, 1);
 			i--;
 		}
 	}

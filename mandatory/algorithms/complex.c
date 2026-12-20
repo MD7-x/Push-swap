@@ -13,17 +13,13 @@
 #include "operations.h"
 #include "stack.h"
 
-void	rank(t_stack *a)
+void	rank(t_stack *a, t_stack *b)
 {
 	int	i;
 	int	j;
 	int	rank;
-	int	*ranks;
 
 	i = 0;
-	ranks = malloc(sizeof(int) * a->size);
-	if (!ranks)
-		return ;
 	while (i < a->size)
 	{
 		j = 0;
@@ -34,11 +30,10 @@ void	rank(t_stack *a)
 				rank++;
 			j++;
 		}
-		ranks[i] = rank;
+		b->array[i] = rank;
 		i++;
 	}
-	stack_fill(a, ranks, a->size);
-	free(ranks);
+	stack_fill(a, b->array, a->size);
 }
 
 static void	to_a(int i, t_stack *a, t_stack *b, t_opscount *x)
@@ -48,7 +43,7 @@ static void	to_a(int i, t_stack *a, t_stack *b, t_opscount *x)
 	k = 0;
 	while (k < i)
 	{
-		pa(a, b, x);
+		pa(a, b, x, 1);
 		k++;
 	}
 }
@@ -66,11 +61,11 @@ static void	radix(int bit_position, t_stack *a, t_stack *b, t_opscount *x)
 	{
 		if (((a->array[stack_index(a, 0)] >> bit_position) & 1) == 0)
 		{
-			pb(a, b, x);
+			pb(a, b, x, 1);
 			i++;
 		}
 		else
-			ra(a, x);
+			ra(a, x, 1);
 		element_index++;
 	}
 	to_a(i, a, b, x);
@@ -83,7 +78,7 @@ void	complex(t_stack *a, t_stack *b, t_opscount *x)
 
 	bit_position = 0;
 	n = a->size - 1;
-	rank(a);
+	rank(a, b);
 	while (n > 0)
 	{
 		radix(bit_position, a, b, x);

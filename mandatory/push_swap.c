@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/17 17:05:35 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:51:26 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,6 +46,20 @@ static void	run_algorithm(t_flag *flag, t_stack *a, t_stack *b,
 		bench(flag, stats, disorder);
 }
 
+void	ft_free(t_stack *a, t_stack *b)
+{
+	if (a)
+	{
+		free(a->array);
+		free(a);
+	}
+	if (b)
+	{
+		free(b->array);
+		free(b);
+	}
+}
+
 int	main(int ac, char *av[])
 {
 	t_flag		flag;
@@ -64,12 +78,11 @@ int	main(int ac, char *av[])
 		return (1);
 	disorder = compute_disorder(a);
 	if (disorder == 0)
-		return (0);
+		return (ft_free(a, NULL), 0);
 	b = create_stack_b(a);
 	if (!b)
 		return (1);
 	run_algorithm(&flag, a, b, &stats);
-	free(a->array);
-	free(a);
+	ft_free(a, b);
 	return (0);
 }

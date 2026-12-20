@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:30:49 by username          #+#    #+#             */
-/*   Updated: 2026/12/04 14:49:56 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:30:46 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static int	ft_atoi(const char *nptr)
 	return (result);
 }
 
-static int	chek_dup_nbr(int *nbr, int i)
+static int	check_dup_nbr(int *nbr, int i)
 {
 	int	j;
 
@@ -64,9 +64,10 @@ int	*save_nbr(char **result, int start, int end, int count)
 	{
 		nb = ft_atoi(result[start]);
 		nbr[i] = nb;
-		if (chek_dup_nbr(nbr, i))
+		if (check_dup_nbr(nbr, i))
 		{
 			free(nbr);
+			free_dest(result);
 			error();
 		}
 		i++;
@@ -75,7 +76,7 @@ int	*save_nbr(char **result, int start, int end, int count)
 	return (nbr);
 }
 
-static void	check_num(char *s)
+static void	check_num(char **result, char *s)
 {
 	int			j;
 	int			digit;
@@ -91,15 +92,15 @@ static void	check_num(char *s)
 		j++;
 	}
 	if (s[j] == '\0')
-		error();
+		free_and_error(result);
 	value = 0;
 	while (s[j])
 	{
 		if (s[j] < '0' || s[j] > '9')
-			error();
+			free_and_error(result);
 		digit = s[j++] - '0';
 		if (value > limit / 10 || (value == limit / 10 && digit > limit % 10))
-			error();
+			free_and_error(result);
 		value = value * 10 + digit;
 	}
 }
@@ -111,7 +112,7 @@ int	is_valid_num(char **result, int start, int end)
 	count = 0;
 	while (start <= end)
 	{
-		check_num(result[start]);
+		check_num(result, result[start]);
 		count++;
 		start++;
 	}

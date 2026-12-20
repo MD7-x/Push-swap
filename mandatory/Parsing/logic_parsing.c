@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 17:31:04 by username          #+#    #+#             */
-/*   Updated: 2026/12/17 13:58:22 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:09:13 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,10 @@ int	*get_numbers(char **result, int *count)
 	start = find_start(result);
 	end = find_end(result);
 	if (start > end)
+	{
+		free_dest(result);
 		error();
+	}
 	*count = is_valid_num(result, start, end);
 	return (save_nbr(result, start, end, *count));
 }

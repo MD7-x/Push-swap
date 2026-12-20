@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   medium.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:38:28 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:09:35 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:32:50 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,20 +44,20 @@ static void	fill_stack(t_stack *a, t_stack *b, t_max max, t_opscount *x)
 {
 	if (max.max_index == 1)
 	{
-		sb(b, x);
-		pa(a, b, x);
+		sb(b, x, 1);
+		pa(a, b, x, 1);
 	}
 	else if (max.max_index <= b->size / 2)
 	{
 		while (max.max != b->array[b->head])
-			rb(b, x);
-		pa(a, b, x);
+			rb(b, x, 1);
+		pa(a, b, x, 1);
 	}
 	else
 	{
 		while (max.max != b->array[b->head])
-			rrb(b, x);
-		pa(a, b, x);
+			rrb(b, x, 1);
+		pa(a, b, x, 1);
 	}
 }
 
@@ -74,15 +74,15 @@ void	medium(t_stack *a, t_stack *b, t_opscount *x)
 	}
 	chunks = chunk_size(a->size);
 	end = 0;
-	rank(a);
+	rank(a, b);
 	while (a->size > 0)
 	{
 		end += chunks;
 		while (a->size > 0 && b->size != end)
 		{
 			while (!(a->array[a->head] < end))
-				ra(a, x);
-			pb(a, b, x);
+				ra(a, x, 1);
+			pb(a, b, x, 1);
 		}
 	}
 	while (b->size > 0)

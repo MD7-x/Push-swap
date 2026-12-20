@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   algorithms.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/11 15:46:11 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 15:36:29 by atouirta         ###   ########.fr       */
+/*   Created: 2026/12/11 15:46:11 by username          #+#    #+#             */
+/*   Updated: 2026/12/20 17:34:07 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,11 +27,11 @@ typedef struct s_max
 	int	max;
 	int	max_index;
 }	t_max;
-
 double	compute_disorder(t_stack *a);
 void	three_numbers(t_stack *a, t_opscount *j);
-void	rank(t_stack *a);
+void	rank(t_stack *a, t_stack *b);
 void	simple(t_stack *a, t_stack *b, t_opscount *x);
+void	medium(t_stack *a, t_stack *b, t_opscount *x);
 void	complex(t_stack *a, t_stack *b, t_opscount *x);
 void	adaptive(double disorder, t_stack *a, t_stack *b, t_opscount *x);
 

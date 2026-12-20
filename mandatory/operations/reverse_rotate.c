@@ -3,17 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:27 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 16:58:03 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:35:21 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	rra(t_stack *a, t_opscount *x)
+void	rra(t_stack *a, t_opscount *x, int p)
 {
 	int	tmp;
 
@@ -24,10 +24,11 @@ void	rra(t_stack *a, t_opscount *x)
 	a->array[stack_index(a, 0)] = tmp;
 	x->rra++;
 	x->total++;
-	write(1, "rra\n", 4);
+	if (p == 1)
+		write(1, "rra\n", 4);
 }
 
-void	rrb(t_stack *b, t_opscount *x)
+void	rrb(t_stack *b, t_opscount *x, int p)
 {
 	int	tmp;
 
@@ -38,10 +39,11 @@ void	rrb(t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 0)] = tmp;
 	x->rrb++;
 	x->total++;
-	write(1, "rrb\n", 4);
+	if (p == 1)
+		write(1, "rrb\n", 4);
 }
 
-void	rrr(t_stack *a, t_stack *b, t_opscount *x)
+void	rrr(t_stack *a, t_stack *b, t_opscount *x, int p)
 {
 	int	tmp1;
 	int	tmp2;
@@ -57,5 +59,6 @@ void	rrr(t_stack *a, t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 0)] = tmp2;
 	x->rrr++;
 	x->total++;
-	write(1, "rrr\n", 4);
+	if (p == 1)
+		write(1, "rrr\n", 4);
 }

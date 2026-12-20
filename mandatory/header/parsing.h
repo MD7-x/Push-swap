@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   parsing.h                                         :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/12/01 09:27:54 by username         #+#    #+#              */
-/*   Updated: 2026/12/17 15:43:06 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   parsing.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/01 09:27:54 by username          #+#    #+#             */
+/*   Updated: 2026/12/18 11:31:10 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ int		check_flags(char **result, t_flag *flag);
 int		*get_numbers(char **result, int *count);
 int		ft_strcmp(const char *s1, const char *s2);
 t_stack	*build_stack(int *nbr, int count);
+void	free_and_error(char **result);
 int		is_valid_num(char **result, int start, int end);
 int		*save_nbr(char **result, int start, int end, int count);
 void	bench(t_flag *flag, t_opscount *ops, double disorder);

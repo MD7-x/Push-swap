@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 14:32:43 by username          #+#    #+#             */
-/*   Updated: 2026/12/17 10:12:53 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/18 11:31:20 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,4 +27,10 @@ int	is_flag(char *str)
 		|| ft_strcmp(str, "--bench") == 0)
 		return (1);
 	return (0);
+}
+
+void	free_and_error(char **result)
+{
+	free_dest(result);
+	error();
 }

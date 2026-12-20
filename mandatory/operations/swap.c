@@ -3,17 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 16:58:24 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:31:59 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
+
 
 #include "operations.h"
 #include "stack.h"
 
-void	sa(t_stack *a, t_opscount *x)
+void	sa(t_stack *a, t_opscount *x, int p)
 {
 	int	tmp;
 
@@ -24,10 +25,11 @@ void	sa(t_stack *a, t_opscount *x)
 	a->array[stack_index(a, 1)] = tmp;
 	x->sa++;
 	x->total++;
-	write(1, "sa\n", 3);
+	if (p == 1)
+		write(1, "sa\n", 3);
 }
 
-void	sb(t_stack *b, t_opscount *x)
+void	sb(t_stack *b, t_opscount *x, int p)
 {
 	int	tmp;
 
@@ -38,10 +40,11 @@ void	sb(t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 1)] = tmp;
 	x->sb++;
 	x->total++;
-	write(1, "sb\n", 3);
+	if (p == 1)
+		write(1, "sb\n", 3);
 }
 
-void	ss(t_stack *a, t_stack *b, t_opscount *x)
+void	ss(t_stack *a, t_stack *b, t_opscount *x, int p)
 {
 	int	tmp1;
 	int	tmp2;
@@ -57,5 +60,6 @@ void	ss(t_stack *a, t_stack *b, t_opscount *x)
 	b->array[stack_index(b, 1)] = tmp2;
 	x->ss++;
 	x->total++;
-	write(1, "ss\n", 3);
+	if (p == 1)
+		write(1, "ss\n", 3);
 }

@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:07:12 by mudouch           #+#    #+#             */
-/*   Updated: 2026/12/17 15:13:29 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/20 11:51:25 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,27 +15,27 @@
 int	operation(char *line, t_stack *a, t_stack *b, t_opscount *x)
 {
 	if (!ft_strcmp(line, "pa\n"))
-		pa(a, b, x);
+		pa(a, b, x, 0);
 	else if (!ft_strcmp(line, "pb\n"))
-		pb(a, b, x);
+		pb(a, b, x, 0);
 	else if (!ft_strcmp(line, "sa\n"))
-		sa(a, x);
+		sa(a, x, 0);
 	else if (!ft_strcmp(line, "sb\n"))
-		sb(b, x);
+		sb(b, x, 0);
 	else if (!ft_strcmp(line, "ss\n"))
-		ss(a, b, x);
+		ss(a, b, x, 0);
 	else if (!ft_strcmp(line, "ra\n"))
-		ra(a, x);
+		ra(a, x, 0);
 	else if (!ft_strcmp(line, "rb\n"))
-		rb(b, x);
+		rb(b, x, 0);
 	else if (!ft_strcmp(line, "rr\n"))
-		rr(a, b, x);
+		rr(a, b, x, 0);
 	else if (!ft_strcmp(line, "rra\n"))
-		rra(a, x);
+		rra(a, x, 0);
 	else if (!ft_strcmp(line, "rrb\n"))
-		rrb(b, x);
+		rrb(b, x, 0);
 	else if (!ft_strcmp(line, "rrr\n"))
-		rrr(a, b, x);
+		rrr(a, b, x, 0);
 	else
 		return (0);
 	return (1);
@@ -67,5 +67,17 @@ void	free_stacks(t_stack *a, t_stack *b)
 	{
 		free(b->array);
 		free(b);
+	}
+}
+
+void	clear_input(void)
+{
+	char	*line;
+
+	line = get_next_line(0);
+	while (line)
+	{
+		free(line);
+		line = get_next_line(0);
 	}
 }
