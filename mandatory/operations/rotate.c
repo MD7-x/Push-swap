@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:32:57 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:58:20 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ void	rr(t_stack *a, t_stack *b, t_opscount *x)
 	int	tmp1;
 	int	tmp2;
 
-	if ((!a) || (!a->array) || (!b) || (!b->array) || (a->size < 2))
+	if ((!a) || (!a->array) || (!b) || (!b->array)
+		|| (a->size < 2) || (b->array < 2))
 		return ;
 	tmp1 = a->array[stack_index(a, 0)];
 	a->head = (a->head + 1 + a->cap) % a->cap;

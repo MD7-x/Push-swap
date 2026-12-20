@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:03:38 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/14 18:31:13 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/20 17:08:29 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,8 +86,6 @@ void	simple(t_stack *a, t_stack *b, t_opscount *x)
 	int		i;
 	t_min	min;
 
-	if (compute_disorder(a) == 0)
-		return ;
 	if (a->size == 3)
 		three_numbers(a, x);
 	else

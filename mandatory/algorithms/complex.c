@@ -13,7 +13,7 @@
 #include "operations.h"
 #include "stack.h"
 
-static void	rank(t_stack *a)
+void	rank(t_stack *a)
 {
 	int	i;
 	int	j;

@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/16 16:32:58 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/20 16:58:24 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,8 @@ void	ss(t_stack *a, t_stack *b, t_opscount *x)
 	int	tmp1;
 	int	tmp2;
 
-	if ((!a) || (!a->array) || (!b) || (!b->array) || (a->size < 2))
+	if ((!a) || (!a->array) || (!b) || (!b->array)
+		|| (a->size < 2) || (b->size < 2))
 		return ;
 	tmp1 = a->array[stack_index(a, 0)];
 	a->array[stack_index(a, 0)] = a->array[stack_index(a, 1)];
