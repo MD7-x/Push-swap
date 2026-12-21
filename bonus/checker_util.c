@@ -6,7 +6,7 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 15:07:12 by mudouch           #+#    #+#             */
-/*   Updated: 2026/12/20 11:51:25 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/21 20:05:13 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,4 +80,18 @@ void	clear_input(void)
 		free(line);
 		line = get_next_line(0);
 	}
+}
+
+int	has_flag(char **result)
+{
+	int	i;
+
+	i = 0;
+	while (result[i])
+	{
+		if (is_flag(result[i]))
+			return (1);
+		i++;
+	}
+	return (0);
 }

@@ -6,11 +6,12 @@
 /*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 12:59:09 by username          #+#    #+#             */
-/*   Updated: 2026/12/18 11:19:44 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/21 19:54:39 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <checker.h>
+#include "checker.h"
+#include "parsing.h"
 
 int	init_checker(int ac, char **av, t_stack **a, t_stack **b)
 {
@@ -23,6 +24,8 @@ int	init_checker(int ac, char **av, t_stack **a, t_stack **b)
 	result = ft_split_args(av, ac);
 	if (!result)
 		return (1);
+	if (has_flag (result))
+		return (free_dest(result), 1);
 	nbr = get_numbers(result, &count);
 	free_dest(result);
 	if (!nbr || count <= 0)
