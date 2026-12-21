@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:38:28 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 18:00:14 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 20:03:22 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -80,6 +80,11 @@ void	medium(t_stack *a, t_stack *b, t_opscount *x)
 	if (a->size == 3)
 	{
 		three_numbers(a, x);
+		return ;
+	}
+	else if (a->size == 5)
+	{
+		five_numbers(a, b, x);
 		return ;
 	}
 	chunks = chunk_size(a->size);

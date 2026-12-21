@@ -82,6 +82,11 @@ void	complex(t_stack *a, t_stack *b, t_opscount *x)
 		three_numbers(a, x);
 		return ;
 	}
+	else if (a->size == 5)
+	{
+		five_numbers(a, b, x);
+		return ;
+	}
 	bit_position = 0;
 	n = a->size - 1;
 	rank(a, b);

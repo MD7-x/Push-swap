@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 15:46:11 by username          #+#    #+#             */
-/*   Updated: 2026/12/21 16:53:47 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:55:43 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,7 @@ typedef struct s_max
 }	t_max;
 double	compute_disorder(t_stack *a);
 void	three_numbers(t_stack *a, t_opscount *j);
+void	five_numbers(t_stack *a, t_stack *b, t_opscount *x);
 void	rank(t_stack *a, t_stack *b);
 void	simple(t_stack *a, t_stack *b, t_opscount *x);
 void	medium(t_stack *a, t_stack *b, t_opscount *x);

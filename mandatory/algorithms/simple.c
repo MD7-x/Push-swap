@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 16:03:38 by username          #+#    #+#             */
-/*   Updated: 2026/12/20 17:53:56 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 20:03:13 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,19 +81,44 @@ void	three_numbers(t_stack *a, t_opscount *j)
 	}
 }
 
+void	five_numbers(t_stack *a, t_stack *b, t_opscount *x)
+{
+	t_min	min;
+	
+	while(a->size > 3)
+	{
+		min.min_index = 0;
+		min.min = a->array[a->head];
+		min_count(a, &min);
+		logic_builder(a, b, min, x);
+		pb(a, b, x, 1);
+	}
+	three_numbers(a, x);
+	pa(a, b, x, 1);
+	pa(a, b, x, 1);
+}
+
 void	simple(t_stack *a, t_stack *b, t_opscount *x)
 {
 	int		i;
 	t_min	min;
 
 	if (a->size == 3)
+	{
 		three_numbers(a, x);
+		return ;
+	}
+	else if (a->size == 5)
+	{
+		five_numbers(a, b, x);
+		return ;
+	}
 	else
 	{
 		while (a->size > 1)
 		{
 			min.min_index = 0;
-			min.min = a->array[stack_index(a, 0)];
+			min.min = a->array[a->head];
 			min_count(a, &min);
 			logic_builder(a, b, min, x);
 		}
