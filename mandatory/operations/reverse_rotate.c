@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:27 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/21 12:14:04 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:22:10 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	rra(t_stack *a, t_opscount *x, int p)
 	verify = reverse_rotate_stack(a);
 	if (!verify)
 		return ;
-	x->rrb++;
+	x->rra++;
 	x->total++;
 	if (p == 1)
 		write(1, "rra\n", 4);

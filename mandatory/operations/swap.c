@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/21 12:20:48 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:22:40 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,7 @@ void	sa(t_stack *a, t_opscount *x, int p)
 	verify = swap_stack(a);
 	if (!verify)
 		return ;
-	x->sb++;
+	x->sa++;
 	x->total++;
 	if (p == 1)
 		write(1, "sa\n", 3);

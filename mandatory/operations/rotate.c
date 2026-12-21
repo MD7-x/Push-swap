@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/21 12:20:14 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 16:22:27 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ void	rb(t_stack *b, t_opscount *x, int p)
 	verify = rotate_stack(b);
 	if (!verify)
 		return ;
-	x->ra++;
+	x->rb++;
 	x->total++;
 	if (p == 1)
 		write(1, "rb\n", 3);
