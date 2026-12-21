@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
+/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/20 18:10:20 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:08:55 by mudouch          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,10 +36,13 @@ static void	run_algorithm(t_flag *flag, t_stack *a, t_stack *b,
 	double	disorder;
 
 	disorder = compute_disorder(a);
-	if (flag->algo == 0)
-		adaptive(disorder, a, b, stats);
-	else if (flag->algo == 1)
+	if (flag->algo == 0 && a->size == 5)
+		flag->algo = 1;
+	if (flag->algo == 1 || (a->size == 5
+			&& (flag->algo == 2 || flag->algo == 3)))
 		simple(a, b, stats);
+	else if (flag->algo == 0)
+		adaptive(disorder, a, b, stats);
 	else if (flag->algo == 2)
 		medium(a, b, stats);
 	else if (flag->algo == 3)
@@ -62,6 +65,17 @@ void	ft_free(t_stack *a, t_stack *b)
 	}
 }
 
+int	run_bench(double disorder, t_flag *flag, t_opscount *stats)
+{
+	if (disorder == 0)
+	{
+		if (flag->bench == 1)
+			bench(flag, stats, disorder);
+		return (1);
+	}
+	return (0);
+}
+
 int	main(int ac, char *av[])
 {
 	t_flag		flag;
@@ -79,7 +93,7 @@ int	main(int ac, char *av[])
 	if (!a)
 		return (1);
 	disorder = compute_disorder(a);
-	if (disorder == 0)
+	if (run_bench(disorder, &flag, &stats) == 1)
 		return (ft_free(a, NULL), 0);
 	b = create_stack_b(a);
 	if (!b)

@@ -12,6 +12,7 @@
 
 #include "operations.h"
 #include "stack.h"
+#include "algorithms.h"
 
 void	rank(t_stack *a, t_stack *b)
 {
@@ -76,6 +77,11 @@ void	complex(t_stack *a, t_stack *b, t_opscount *x)
 	int	n;
 	int	bit_position;
 
+	if (a->size == 3)
+	{
+		three_numbers(a, x);
+		return ;
+	}
 	bit_position = 0;
 	n = a->size - 1;
 	rank(a, b);
