@@ -6,22 +6,32 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:30 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:56:05 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:20:14 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	ra(t_stack *a, t_opscount *x, int p)
+static int	rotate_stack(t_stack *x)
 {
 	int	tmp;
 
-	if ((!a) || (!a->array) || (a->size < 2))
+	if ((!x) || (!x->array) || (x->size < 2))
+		return (0);
+	tmp = x->array[x->head];
+	x->head = (x->head + 1 + x->cap) % x->cap;
+	x->array[stack_index(x, x->size - 1)] = tmp;
+	return (1);
+}
+
+void	ra(t_stack *a, t_opscount *x, int p)
+{
+	int	verify;
+
+	verify = rotate_stack(a);
+	if (!verify)
 		return ;
-	tmp = a->array[stack_index(a, 0)];
-	a->head = (a->head + 1 + a->cap) % a->cap;
-	a->array[stack_index(a, a->size - 1)] = tmp;
 	x->ra++;
 	x->total++;
 	if (p == 1)
@@ -30,14 +40,12 @@ void	ra(t_stack *a, t_opscount *x, int p)
 
 void	rb(t_stack *b, t_opscount *x, int p)
 {
-	int	tmp;
+	int	verify;
 
-	if ((!b) || (!b->array) || (b->size < 2))
+	verify = rotate_stack(b);
+	if (!verify)
 		return ;
-	tmp = b->array[stack_index(b, 0)];
-	b->head = (b->head + 1 + b->cap) % b->cap;
-	b->array[stack_index(b, b->size - 1)] = tmp;
-	x->rb++;
+	x->ra++;
 	x->total++;
 	if (p == 1)
 		write(1, "rb\n", 3);
@@ -45,18 +53,13 @@ void	rb(t_stack *b, t_opscount *x, int p)
 
 void	rr(t_stack *a, t_stack *b, t_opscount *x, int p)
 {
-	int	tmp1;
-	int	tmp2;
+	int	verify1;
+	int	verify2;
 
-	if ((!a) || (!a->array) || (!b) || (!b->array)
-		|| (a->size < 2) || (b->size < 2))
+	verify1 = rotate_stack(a);
+	verify2 = rotate_stack(b);
+	if (!verify1 && !verify2)
 		return ;
-	tmp1 = a->array[stack_index(a, 0)];
-	a->head = (a->head + 1 + a->cap) % a->cap;
-	a->array[stack_index(a, a->size - 1)] = tmp1;
-	tmp2 = b->array[stack_index(b, 0)];
-	b->head = (b->head + 1 + b->cap) % b->cap;
-	b->array[stack_index(b, b->size - 1)] = tmp2;
 	x->rr++;
 	x->total++;
 	if (p == 1)

@@ -6,23 +6,33 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 12:11:42 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:56:13 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:20:48 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	sa(t_stack *a, t_opscount *x, int p)
+static int	swap_stack(t_stack *m)
 {
 	int	tmp;
 
-	if ((!a) || (!a->array) || (a->size < 2))
+	if ((!m) || (!m->array) || (m->size < 2))
+		return (0);
+	tmp = m->array[m->head];
+	m->array[m->head] = m->array[stack_index(m, 1)];
+	m->array[stack_index(m, 1)] = tmp;
+	return (1);
+}
+
+void	sa(t_stack *a, t_opscount *x, int p)
+{
+	int	verify;
+
+	verify = swap_stack(a);
+	if (!verify)
 		return ;
-	tmp = a->array[stack_index(a, 0)];
-	a->array[stack_index(a, 0)] = a->array[stack_index(a, 1)];
-	a->array[stack_index(a, 1)] = tmp;
-	x->sa++;
+	x->sb++;
 	x->total++;
 	if (p == 1)
 		write(1, "sa\n", 3);
@@ -30,13 +40,11 @@ void	sa(t_stack *a, t_opscount *x, int p)
 
 void	sb(t_stack *b, t_opscount *x, int p)
 {
-	int	tmp;
+	int	verify;
 
-	if ((!b) || (!b->array) || (b->size < 2))
+	verify = swap_stack(b);
+	if (!verify)
 		return ;
-	tmp = b->array[stack_index(b, 0)];
-	b->array[stack_index(b, 0)] = b->array[stack_index(b, 1)];
-	b->array[stack_index(b, 1)] = tmp;
 	x->sb++;
 	x->total++;
 	if (p == 1)
@@ -45,18 +53,13 @@ void	sb(t_stack *b, t_opscount *x, int p)
 
 void	ss(t_stack *a, t_stack *b, t_opscount *x, int p)
 {
-	int	tmp1;
-	int	tmp2;
+	int	verify1;
+	int	verify2;
 
-	if ((!a) || (!a->array) || (!b) || (!b->array)
-		|| (a->size < 2) || (b->size < 2))
+	verify1 = swap_stack(a);
+	verify2 = swap_stack(b);
+	if (!verify1 && !verify2)
 		return ;
-	tmp1 = a->array[stack_index(a, 0)];
-	a->array[stack_index(a, 0)] = a->array[stack_index(a, 1)];
-	a->array[stack_index(a, 1)] = tmp1;
-	tmp2 = b->array[stack_index(b, 0)];
-	b->array[stack_index(b, 0)] = b->array[stack_index(b, 1)];
-	b->array[stack_index(b, 1)] = tmp2;
 	x->ss++;
 	x->total++;
 	if (p == 1)

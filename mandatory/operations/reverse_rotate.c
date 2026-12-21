@@ -3,26 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mudouch <mudouch@student.42.fr>            +#+  +:+       +#+        */
+/*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/10 18:09:27 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/20 17:35:21 by mudouch          ###   ########.fr       */
+/*   Updated: 2026/12/21 12:14:04 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "operations.h"
 #include "stack.h"
 
-void	rra(t_stack *a, t_opscount *x, int p)
+static int	reverse_rotate_stack(t_stack *m)
 {
 	int	tmp;
 
-	if ((!a) || (!a->array) || (a->size < 2))
+	if ((!m) || (!m->array) || (m->size < 2))
+		return (0);
+	tmp = m->array[stack_index(m, m->size - 1)];
+	m->head = (m->head - 1 + m->cap) % m->cap;
+	m->array[m->head] = tmp;
+	return (1);
+}
+
+void	rra(t_stack *a, t_opscount *x, int p)
+{
+	int	verify;
+
+	verify = reverse_rotate_stack(a);
+	if (!verify)
 		return ;
-	tmp = a->array[stack_index(a, a->size - 1)];
-	a->head = (a->head - 1 + a->cap) % a->cap;
-	a->array[stack_index(a, 0)] = tmp;
-	x->rra++;
+	x->rrb++;
 	x->total++;
 	if (p == 1)
 		write(1, "rra\n", 4);
@@ -30,13 +40,11 @@ void	rra(t_stack *a, t_opscount *x, int p)
 
 void	rrb(t_stack *b, t_opscount *x, int p)
 {
-	int	tmp;
+	int	verify;
 
-	if ((!b) || (!b->array) || (b->size < 2))
+	verify = reverse_rotate_stack(b);
+	if (!verify)
 		return ;
-	tmp = b->array[stack_index(b, b->size - 1)];
-	b->head = (b->head - 1 + b->cap) % b->cap;
-	b->array[stack_index(b, 0)] = tmp;
 	x->rrb++;
 	x->total++;
 	if (p == 1)
@@ -45,18 +53,13 @@ void	rrb(t_stack *b, t_opscount *x, int p)
 
 void	rrr(t_stack *a, t_stack *b, t_opscount *x, int p)
 {
-	int	tmp1;
-	int	tmp2;
+	int	verify1;
+	int	verify2;
 
-	if ((!a) || (!a->array) || (a->size < 2) || (!b)
-		|| (!b->array) || (b->size < 2))
+	verify1 = reverse_rotate_stack(a);
+	verify2 = reverse_rotate_stack(b);
+	if (!verify1 && !verify2)
 		return ;
-	tmp1 = a->array[stack_index(a, a->size - 1)];
-	a->head = (a->head - 1 + a->cap) % a->cap;
-	a->array[stack_index(a, 0)] = tmp1;
-	tmp2 = b->array[stack_index(b, b->size - 1)];
-	b->head = (b->head - 1 + b->cap) % b->cap;
-	b->array[stack_index(b, 0)] = tmp2;
 	x->rrr++;
 	x->total++;
 	if (p == 1)
