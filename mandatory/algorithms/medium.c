@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/11 20:38:28 by atouirta          #+#    #+#             */
-/*   Updated: 2026/12/21 20:03:22 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:48:01 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -78,28 +78,24 @@ void	medium(t_stack *a, t_stack *b, t_opscount *x)
 	t_max	max;
 
 	if (a->size == 3)
-	{
 		three_numbers(a, x);
-		return ;
-	}
 	else if (a->size == 5)
-	{
 		five_numbers(a, b, x);
-		return ;
-	}
-	chunks = chunk_size(a->size);
-	end = 0;
-	rank(a, b);
-	while (a->size > 0)
+	else
 	{
-		end += chunks;
-		logic_builder(a, b, x, end);
-	}
-	while (b->size > 0)
-	{
-		max.max = b->array[b->head];
-		max.max_index = 0;
-		max_count(b, &max);
-		fill_stack(a, b, max, x);
+		chunks = chunk_size(a->size);
+		end = 0;
+		rank(a, b);
+		while (a->size > 0)
+		{
+			end += chunks;
+			logic_builder(a, b, x, end);
+		}
+		while (b->size > 0)
+		{
+			max = (t_max){b->array[b->head], 0};
+			max_count(b, &max);
+			fill_stack(a, b, max, x);
+		}
 	}
 }

@@ -18,7 +18,7 @@ The project includes two C programs. **`push_swap`** chooses and prints the move
 
 ## Instructions
 
-### Build
+### BuildSecond Life
 
 Run GNU Make from the repository root with a C compiler available as `cc`. No separate installation is needed. The root Makefile uses `-Wall -Wextra -Werror`.
 
@@ -87,7 +87,7 @@ The last command counts the moves. For 500 numbers, use `set numbers (shuf -i 1-
 
 ## Stack representation
 
-Each stack uses a circular array. `head` points to the top, `size` counts active elements, and `cap` stores the capacity. The physical index of logical position `i` is `(head + i) % cap`. This lets rotations move the boundary of the stack in constant time without shifting the entire array.
+Each stack uses a circular array. `head` points to the top, `size` counts active elements, and `cap` stores the capacity. The physical index of logical position `i` is `(head + i + cap) % cap`. This lets rotations move the boundary of the stack in constant time without shifting the entire array.
 
 | Operation | A | B | Both |
 |---|---|---|---|
@@ -146,8 +146,8 @@ For example, `3 2 1 4 5 6` has three inverted pairs out of fifteen. At exactly 2
 
 | Learner | Main contributions |
 |---|---|
-| **mudouch** | Argument parsing, flag validation, program entry point, adaptive selection, binary radix sort, benchmark output, reverse rotations, formatted output and the bonus checker. |
-| **atouirta** | Circular stack allocation, initialization and indexing, push, swap and forward rotation operations, disorder calculation, three-value sorting, minimum extraction and chunk sorting. |
+| **mudouch** | Argument parsing, flag validation, program entry point, adaptive selection, binary radix sort, benchmark output, formatted output and the bonus checker. |
+| **atouirta** | Circular stack allocation, initialization and indexing, push, swap and forward rotation operations, disorder calculation, three-value sorting, five-numbers sorting, minimum extraction and chunk sorting, simple and medium sorting . |
 
 ## Resources
 

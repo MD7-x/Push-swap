@@ -6,7 +6,7 @@
 /*   By: atouirta <atouirta@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/30 11:54:22 by username          #+#    #+#             */
-/*   Updated: 2026/12/21 20:01:41 by atouirta         ###   ########.fr       */
+/*   Updated: 2026/12/22 10:48:26 by atouirta         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,7 @@ static void	run_algorithm(t_flag *flag, t_stack *a, t_stack *b,
 	disorder = compute_disorder(a);
 	if (flag->algo == 0)
 		adaptive(disorder, a, b, stats);
-	else if (flag->algo == 1 )
+	else if (flag->algo == 1)
 		simple(a, b, stats);
 	else if (flag->algo == 2)
 		medium(a, b, stats);
